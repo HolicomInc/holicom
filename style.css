@@ -112,16 +112,19 @@ nav.site-nav .wrap {
 
 header.hero {
   padding: 72px 0 64px;
+}
+
+/* Animation d'entrée : titre, puis chaque bloc de la page, en cascade */
+.wrap > header,
+.wrap > .quote-block,
+.wrap > section {
   opacity: 0;
   animation: rise 0.9s ease-out forwards;
 }
 
-.hero-icon {
-  height: 52px;
-  width: auto;
-  display: block;
-  margin-bottom: 28px;
-}
+.wrap > :nth-child(2) { animation-delay: 0.12s; }
+.wrap > :nth-child(3) { animation-delay: 0.24s; }
+.wrap > :nth-child(4) { animation-delay: 0.36s; }
 
 @keyframes rise {
   from { opacity: 0; transform: translateY(14px); }
@@ -294,7 +297,9 @@ footer.site-footer .wrap {
 .footer-links a:hover { color: var(--coral-light); }
 
 @media (prefers-reduced-motion: reduce) {
-  header.hero { animation: none; opacity: 1; }
+  .wrap > header,
+  .wrap > .quote-block,
+  .wrap > section { animation: none; opacity: 1; }
 }
 
 @media (max-width: 560px) {
