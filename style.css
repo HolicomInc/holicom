@@ -14,7 +14,14 @@
 
 body {
   margin: 0;
-  background: var(--white);
+  background-color: #F3F7FB;
+  background-image:
+    radial-gradient(900px 600px at 0% 0%, rgba(23, 181, 208, 0.20), transparent 70%),
+    radial-gradient(800px 560px at 100% 8%, rgba(252, 124, 76, 0.14), transparent 70%),
+    radial-gradient(900px 700px at 85% 100%, rgba(122, 63, 134, 0.12), transparent 70%),
+    radial-gradient(700px 500px at 5% 95%, rgba(7, 104, 176, 0.10), transparent 70%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
   color: var(--ink);
   font-family: 'Inter', system-ui, sans-serif;
   font-size: 17px;
@@ -33,6 +40,8 @@ body {
 nav.site-nav {
   border-bottom: 1px solid var(--line);
   position: relative;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
 }
 
 nav.site-nav::after {
@@ -120,19 +129,17 @@ header.hero {
 }
 
 h1 {
-  font-family: 'Fraunces', serif;
-  font-weight: 500;
-  font-size: clamp(32px, 5.2vw, 48px);
-  line-height: 1.18;
+  font-family: 'Montserrat', 'Inter', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(28px, 4.6vw, 42px);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
   margin: 0 0 24px;
-  max-width: 22ch;
 }
 
 .lede {
   font-size: 19px;
-  max-width: 46ch;
   color: #3C4A43;
-  font-style: italic;
   margin: 0;
 }
 
@@ -150,19 +157,19 @@ header.page-header h1 { font-size: clamp(28px, 4.4vw, 40px); }
   padding: 48px 40px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(135deg, rgba(23, 181, 208, 0.07), rgba(122, 63, 134, 0.07));
-  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(15, 44, 76, 0.07);
 }
 
 .quote-block p {
-  font-family: 'Fraunces', serif;
+  font-family: 'Montserrat', 'Inter', system-ui, sans-serif;
   font-weight: 500;
   font-style: italic;
-  font-size: clamp(24px, 3.8vw, 34px);
+  font-size: clamp(20px, 3.4vw, 29px);
   line-height: 1.35;
   color: var(--coral);
   margin: 0;
-  max-width: 30ch;
 }
 
 /* Sections */
@@ -171,9 +178,10 @@ section { padding: 64px 0; }
 section + section { border-top: 1px solid var(--line); }
 
 h2 {
-  font-family: 'Fraunces', serif;
-  font-weight: 500;
-  font-size: 26px;
+  font-family: 'Montserrat', 'Inter', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: -0.01em;
   margin: 0 0 32px;
 }
 
@@ -195,10 +203,9 @@ h2 {
 .service p {
   margin: 0;
   color: #445048;
-  max-width: 54ch;
 }
 
-.approche p { max-width: 58ch; margin: 0 0 20px; }
+.approche p { margin: 0 0 20px; }
 .approche p:last-child { margin-bottom: 0; }
 
 .values {
@@ -211,7 +218,7 @@ h2 {
 }
 
 .values li {
-  font-family: 'Fraunces', serif;
+  font-family: 'Montserrat', 'Inter', system-ui, sans-serif;
   font-style: italic;
   color: var(--purple);
   font-size: 17px;
@@ -255,9 +262,21 @@ h2 {
 /* Footer */
 
 footer.site-footer {
-  padding: 40px 0 64px;
-  border-top: 1px solid var(--line);
-  margin-top: 8px;
+  padding: 40px 0 48px;
+  margin-top: 48px;
+  background: var(--ink);
+  color: #C9D6E4;
+  position: relative;
+}
+
+footer.site-footer::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0768B0, #17B5D0, #7A3F86, #FC7C4C);
 }
 
 footer.site-footer .wrap {
@@ -268,17 +287,18 @@ footer.site-footer .wrap {
   gap: 16px;
 }
 
-.fine-print { font-size: 13px; color: #7A7264; margin: 0; }
+.fine-print { font-size: 13px; color: #9FB3C8; margin: 0; }
 
 .footer-links { display: flex; gap: 20px; }
-.footer-links a { font-size: 14px; color: var(--ink); text-decoration: none; }
-.footer-links a:hover { color: var(--coral); }
+.footer-links a { font-size: 14px; color: #FFFFFF; text-decoration: none; }
+.footer-links a:hover { color: var(--coral-light); }
 
 @media (prefers-reduced-motion: reduce) {
   header.hero { animation: none; opacity: 1; }
 }
 
 @media (max-width: 560px) {
+  body { background-attachment: scroll; }
   header.hero { padding: 56px 0 40px; }
   header.page-header { padding: 40px 0 32px; }
   section { padding: 48px 0; }
